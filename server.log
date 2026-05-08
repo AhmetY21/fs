@@ -1,10 +1,14 @@
 
-> fengshui-home@0.1.0 start
-> next start
+> fengshui-home@0.1.0 dev
+> next dev
 
-▲ Next.js 16.1.6
+▲ Next.js 16.1.6 (Turbopack)
 - Local:         http://localhost:3000
 - Network:       http://192.168.0.2:3000
 
 ✓ Starting...
-✓ Ready in 302ms
+✓ Ready in 671ms
+○ Compiling /_not-found/page ...
+ GET /test-copy 404 in 4.2s (compile: 3.9s, render: 282ms)
+ GET /test-copy 200 in 1064ms (compile: 870ms, render: 194ms)
+✓ Compiled in 29ms

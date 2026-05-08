@@ -5,3 +5,7 @@
 ## 2025-02-13 - [Non-Blocking Validation]
 **Learning:** Using `window.alert` for file validation disrupts the user flow and is inaccessible to some screen readers.
 **Action:** Use inline, conditional rendering for error messages with `role="alert"` to provide immediate, accessible feedback without blocking the UI.
+
+## 2025-05-08 - [Accessible Interaction Feedback]
+**Learning:** Adding temporary interaction feedback (like a "Copied!" state) inside large parent components causes unnecessary full-page re-renders, and naive implementations often lack accessibility announcements.
+**Action:** Extract interaction feedback logic into isolated Client Components (like `CopyButton`) to prevent full-page re-renders. Ensure dynamic state changes use descriptive `aria-label` updates alongside `aria-live="polite"` to proactively notify assistive technologies.
