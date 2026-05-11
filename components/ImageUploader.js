@@ -122,8 +122,13 @@ export default function ImageUploader({ onImageSelected, disabled }) {
                     <img src={preview} alt="Room preview" className="preview-image" />
                     <div className="preview-overlay">
                         <span className="file-name">{fileName}</span>
-                        <button className="remove-btn" onClick={handleRemove} disabled={disabled}>
-                            ✕ Remove
+                        <button
+                            className="remove-btn"
+                            onClick={handleRemove}
+                            disabled={disabled}
+                            aria-label={`Remove ${fileName}`}
+                        >
+                            <span aria-hidden="true">✕</span> Remove
                         </button>
                     </div>
                 </div>
@@ -147,7 +152,7 @@ export default function ImageUploader({ onImageSelected, disabled }) {
                                 maxWidth: '100%'
                             }}
                         >
-                            <span style={{ fontSize: '16px' }}>⚠️</span> {error}
+                            <span style={{ fontSize: '16px' }} aria-hidden="true">⚠️</span> {error}
                         </div>
                     )}
                     <div className="upload-icon">
