@@ -95,9 +95,14 @@ export default function Home() {
 
       {/* Error Display */}
       {error && (
-        <div className="error-banner">
-          <span>⚠️ {error}</span>
-          <button onClick={() => setError(null)}>✕</button>
+        <div className="error-banner" role="alert">
+          <span><span aria-hidden="true">⚠️</span> {error}</span>
+          <button
+            onClick={() => setError(null)}
+            aria-label="Dismiss error"
+          >
+            <span aria-hidden="true">✕</span>
+          </button>
         </div>
       )}
 
@@ -117,14 +122,15 @@ export default function Home() {
                 className="btn btn-primary btn-lg"
                 onClick={handleAnalyze}
                 disabled={loading}
+                aria-busy={loading}
               >
                 {loading ? (
                   <>
-                    <span className="spinner" />
+                    <span className="spinner" aria-hidden="true" />
                     Analyzing with Feng Shui AI...
                   </>
                 ) : (
-                  <>☯ Analyze Feng Shui</>
+                  <><span aria-hidden="true">☯</span> Analyze Feng Shui</>
                 )}
               </button>
             </div>
