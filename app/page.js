@@ -11,6 +11,7 @@ export default function Home() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [step, setStep] = useState('upload'); // upload | analyzing | result
+  const [copied, setCopied] = useState(false);
 
   const handleImageSelected = useCallback((data) => {
     setImageData(data);
@@ -68,6 +69,12 @@ export default function Home() {
     setStep('upload');
   };
 
+  const handleCopy = () => {
+    navigator.clipboard.writeText(analysis.redesign_prompt);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
   return (
     <main className="app-container">
       {/* Progress Steps */}
@@ -95,9 +102,9 @@ export default function Home() {
 
       {/* Error Display */}
       {error && (
-        <div className="error-banner">
+        <div className="error-banner" role="alert">
           <span>⚠️ {error}</span>
-          <button onClick={() => setError(null)}>✕</button>
+          <button onClick={() => setError(null)} aria-label="Dismiss error">✕</button>
         </div>
       )}
 
@@ -165,9 +172,10 @@ export default function Home() {
               <div className="prompt-actions">
                 <button
                   className="btn btn-secondary"
-                  onClick={() => navigator.clipboard.writeText(analysis.redesign_prompt)}
+                  onClick={handleCopy}
+                  aria-label="Copy AI redesign prompt to clipboard"
                 >
-                  📋 Copy Prompt
+                  {copied ? '✓ Copied!' : '📋 Copy Prompt'}
                 </button>
                 <span className="prompt-note">
                   This prompt can be used with ControlNet for AI room redesign (coming soon)
