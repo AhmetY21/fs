@@ -95,9 +95,9 @@ export default function Home() {
 
       {/* Error Display */}
       {error && (
-        <div className="error-banner">
-          <span>⚠️ {error}</span>
-          <button onClick={() => setError(null)}>✕</button>
+        <div className="error-banner" role="alert">
+          <span><span aria-hidden="true">⚠️</span> {error}</span>
+          <button aria-label="Dismiss error" onClick={() => setError(null)}>✕</button>
         </div>
       )}
 
