@@ -5,3 +5,7 @@
 ## 2025-02-13 - [Non-Blocking Validation]
 **Learning:** Using `window.alert` for file validation disrupts the user flow and is inaccessible to some screen readers.
 **Action:** Use inline, conditional rendering for error messages with `role="alert"` to provide immediate, accessible feedback without blocking the UI.
+
+## 2025-05-18 - [Clipboard Action Feedback & Alert Roles]
+**Learning:** Silent clipboard operations lack necessary interaction feedback, leading to uncertainty and duplicate clicks. Also, dynamic error banners without `role="alert"` are completely missed by screen readers.
+**Action:** Always provide temporary visual/textual confirmation for clipboard actions, and ensure all dynamic error messages use `role="alert"` with accessible dismiss buttons.
