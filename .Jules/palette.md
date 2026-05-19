@@ -5,3 +5,7 @@
 ## 2025-02-13 - [Non-Blocking Validation]
 **Learning:** Using `window.alert` for file validation disrupts the user flow and is inaccessible to some screen readers.
 **Action:** Use inline, conditional rendering for error messages with `role="alert"` to provide immediate, accessible feedback without blocking the UI.
+
+## 2025-02-14 - [Clipboard Interaction Feedback]
+**Learning:** Invisible clipboard actions (like `navigator.clipboard.writeText`) leave users unsure if the action succeeded, reducing confidence in the interface.
+**Action:** Always provide immediate, temporary visual feedback (e.g., changing button text to "✅ Copied!") after asynchronous clipboard operations to confirm success.
