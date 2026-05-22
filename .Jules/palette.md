@@ -5,3 +5,7 @@
 ## 2025-02-13 - [Non-Blocking Validation]
 **Learning:** Using `window.alert` for file validation disrupts the user flow and is inaccessible to some screen readers.
 **Action:** Use inline, conditional rendering for error messages with `role="alert"` to provide immediate, accessible feedback without blocking the UI.
+
+## 2025-02-14 - [Accessible Icon Buttons]
+**Learning:** Using only visual icons like "✕" for close/dismiss actions without an `aria-label` leaves screen reader users with unhelpful announcements (e.g., "times" or "button").
+**Action:** Always add descriptive `aria-label`s to icon-only buttons so their function is clear to assistive technologies.
