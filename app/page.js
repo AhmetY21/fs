@@ -72,18 +72,18 @@ export default function Home() {
     <main className="app-container">
       {/* Progress Steps */}
       <div className="steps-row">
-        <div className="steps-bar">
-          <div className={`step ${step === 'upload' ? 'active' : ''} ${analysis ? 'done' : ''}`}>
+        <div className="steps-bar" aria-label="Progress">
+          <div className={`step ${step === 'upload' ? 'active' : ''} ${analysis ? 'done' : ''}`} aria-current={step === 'upload' ? 'step' : undefined}>
             <span className="step-num">1</span>
             <span className="step-label">Upload</span>
           </div>
-          <div className="step-divider" />
-          <div className={`step ${step === 'analyzing' ? 'active' : ''} ${analysis ? 'done' : ''}`}>
+          <div className="step-divider" aria-hidden="true" />
+          <div className={`step ${step === 'analyzing' ? 'active' : ''} ${analysis ? 'done' : ''}`} aria-current={step === 'analyzing' ? 'step' : undefined}>
             <span className="step-num">2</span>
             <span className="step-label">Analyze</span>
           </div>
-          <div className="step-divider" />
-          <div className={`step ${step === 'result' ? 'active' : ''}`}>
+          <div className="step-divider" aria-hidden="true" />
+          <div className={`step ${step === 'result' ? 'active' : ''}`} aria-current={step === 'result' ? 'step' : undefined}>
             <span className="step-num">3</span>
             <span className="step-label">Report</span>
           </div>
@@ -95,9 +95,9 @@ export default function Home() {
 
       {/* Error Display */}
       {error && (
-        <div className="error-banner">
+        <div className="error-banner" role="alert">
           <span>⚠️ {error}</span>
-          <button onClick={() => setError(null)}>✕</button>
+          <button onClick={() => setError(null)} aria-label="Dismiss error">✕</button>
         </div>
       )}
 
