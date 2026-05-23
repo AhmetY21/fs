@@ -5,3 +5,7 @@
 ## 2025-02-13 - [Non-Blocking Validation]
 **Learning:** Using `window.alert` for file validation disrupts the user flow and is inaccessible to some screen readers.
 **Action:** Use inline, conditional rendering for error messages with `role="alert"` to provide immediate, accessible feedback without blocking the UI.
+
+## 2025-02-14 - [Accessible Progress Steps & Icon Buttons]
+**Learning:** Visual-only progress steps lack context for screen readers, and icon-only dismiss buttons read as confusing symbols (like "multiplication X").
+**Action:** Always use `aria-current="step"` on active steps, hide visual dividers with `aria-hidden="true"`, and provide `aria-label` for icon-only buttons.
