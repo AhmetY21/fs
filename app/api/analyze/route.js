@@ -5,7 +5,26 @@ import { rateLimiter } from '@/lib/rate-limit';
 export async function POST(request) {
     try {
         // --- SECURITY: Rate Limiting ---
-        const ip = (request.headers.get('x-forwarded-for') ?? '127.0.0.1').split(',')[0].trim();
+        let ip = '127.0.0.1';
+        // request.ip is available in some Next.js environments (like Vercel)
+        const reqIp = request.ip || request.headers.get('x-real-ip');
+        const forwardedFor = request.headers.get('x-forwarded-for');
+
+        if (reqIp) {
+            ip = reqIp;
+        } else if (forwardedFor) {
+            // Prevent spoofing by parsing right-to-left to find the first non-private IP
+            const ips = forwardedFor.split(',').map(i => i.trim());
+            for (let i = ips.length - 1; i >= 0; i--) {
+                const currentIp = ips[i];
+                const isPrivate = /^(::f{4}:)?10\.|^127\.|^169\.254\.|^172\.(1[6-9]|2[0-9]|3[0-1])\.|^192\.168\.|^fc00:|^fe80:|^::1$/.test(currentIp);
+                if (!isPrivate) {
+                    ip = currentIp;
+                    break;
+                }
+            }
+        }
+
         if (!rateLimiter(ip)) {
             return Response.json(
                 { error: 'Rate limit exceeded. Please try again later.' },
