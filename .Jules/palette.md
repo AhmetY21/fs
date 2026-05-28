@@ -5,3 +5,7 @@
 ## 2025-02-13 - [Non-Blocking Validation]
 **Learning:** Using `window.alert` for file validation disrupts the user flow and is inaccessible to some screen readers.
 **Action:** Use inline, conditional rendering for error messages with `role="alert"` to provide immediate, accessible feedback without blocking the UI.
+
+## 2025-05-28 - [Clipboard Feedback Pattern]
+**Learning:** Clipboard copy buttons without feedback leave users uncertain if the action succeeded, which is poor interaction design.
+**Action:** Always implement a temporary inline success state (e.g., '✅ Copied!') for clipboard actions as a standard, reusable pattern in this design system.
