@@ -5,3 +5,7 @@
 ## 2025-02-13 - [Non-Blocking Validation]
 **Learning:** Using `window.alert` for file validation disrupts the user flow and is inaccessible to some screen readers.
 **Action:** Use inline, conditional rendering for error messages with `role="alert"` to provide immediate, accessible feedback without blocking the UI.
+
+## 2025-05-29 - [Clipboard Visual Feedback]
+**Learning:** Missing visual feedback on clipboard operations leaves users uncertain if the action succeeded.
+**Action:** Always provide immediate, temporary visual confirmation (e.g., changing text to 'Copied!') and use `aria-live="polite"` for screen reader announcement when implementing copy-to-clipboard functionality.
