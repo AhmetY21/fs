@@ -5,3 +5,7 @@
 ## 2025-02-13 - [Non-Blocking Validation]
 **Learning:** Using `window.alert` for file validation disrupts the user flow and is inaccessible to some screen readers.
 **Action:** Use inline, conditional rendering for error messages with `role="alert"` to provide immediate, accessible feedback without blocking the UI.
+
+## 2025-02-14 - [Action Button Feedback & Accessibility]
+**Learning:** Icon-only close buttons lacking aria-labels cause issues for screen readers. Furthermore, copy-to-clipboard interactions without immediate visual feedback can confuse users.
+**Action:** Always include an aria-label on icon-only buttons, and provide transient visual confirmation (e.g. "✅ Copied!") after clipboard operations.
