@@ -5,3 +5,7 @@
 ## 2025-02-13 - [Non-Blocking Validation]
 **Learning:** Using `window.alert` for file validation disrupts the user flow and is inaccessible to some screen readers.
 **Action:** Use inline, conditional rendering for error messages with `role="alert"` to provide immediate, accessible feedback without blocking the UI.
+
+## 2025-02-14 - [Accessible Temporary State Feedback]
+**Learning:** When a button temporarily changes text to indicate success (like "Copied!"), the change is purely visual and missed by screen readers if they aren't actively focused on the text content.
+**Action:** Add `aria-live="polite"` to buttons that temporarily change their text content to ensure the state change (e.g., success feedback) is actively announced to assistive technologies.
