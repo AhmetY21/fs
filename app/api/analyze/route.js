@@ -5,7 +5,21 @@ import { rateLimiter } from '@/lib/rate-limit';
 export async function POST(request) {
     try {
         // --- SECURITY: Rate Limiting ---
-        const ip = (request.headers.get('x-forwarded-for') ?? '127.0.0.1').split(',')[0].trim();
+        const forwardedFor = request.headers.get('x-forwarded-for');
+        let ip = request.headers.get('x-real-ip') ?? '127.0.0.1';
+
+        if (forwardedFor && ip === '127.0.0.1') {
+            const ips = forwardedFor.split(',').map(i => i.trim());
+            ip = ips.reverse().find(i => {
+                const parts = i.split('.');
+                if (parts.length === 4) {
+                    const [p1, p2] = parts.map(Number);
+                    return !(p1 === 10 || (p1 === 172 && p2 >= 16 && p2 <= 31) || (p1 === 192 && p2 === 168) || p1 === 127);
+                }
+                return i !== '::1';
+            }) || ips[0];
+        }
+
         if (!rateLimiter(ip)) {
             return Response.json(
                 { error: 'Rate limit exceeded. Please try again later.' },
