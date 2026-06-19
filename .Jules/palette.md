@@ -5,3 +5,7 @@
 ## 2025-02-13 - [Non-Blocking Validation]
 **Learning:** Using `window.alert` for file validation disrupts the user flow and is inaccessible to some screen readers.
 **Action:** Use inline, conditional rendering for error messages with `role="alert"` to provide immediate, accessible feedback without blocking the UI.
+
+## 2025-02-14 - [Copy Action Feedback]
+**Learning:** Temporary visual feedback for copy actions (like changing text to "Copied!") requires `aria-live="polite"` to ensure the state change is actively announced by screen readers.
+**Action:** Always add `aria-live="polite"` when creating temporary visual success states on interactive elements.
